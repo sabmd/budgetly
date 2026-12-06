@@ -1,4 +1,4 @@
-// Budgetly CRM: users, testers, support tickets and a contact pipeline, for Budgetly admins only.
+// SpenSight CRM: users, testers, support tickets and a contact pipeline, for SpenSight admins only.
 // Data comes from Supabase with the admin's own sign-in; row-level security and the crm_admins list
 // decide what can be read. Everything shown from the database is escaped before it reaches the page.
 
@@ -33,9 +33,9 @@ const TICKET_TONE = { open: 'bad', waiting: 'warn', resolved: 'good' };
 const CATEGORIES = { support: 'Support', bug: 'Bug', feedback: 'Feedback', account_deletion: 'Account deletion', billing: 'Billing', other: 'Other' };
 const ACT_TYPES = { note: 'Note', email: 'Email', call: 'Call', meeting: 'Meeting', feedback: 'Feedback', task: 'To-do' };
 const PLAY_TESTERS_NEEDED = 12;
-const INVITE = `Hi! I'm testing my new app Budgetly before it goes on the Play Store. Could you help?
+const INVITE = `Hi! I'm testing my new app SpenSight before it goes on the Play Store. Could you help?
 1. On your Android phone, open this link and tap "Become a tester": https://play.google.com/apps/testing/sa.budgetly.app
-2. Then install Budgetly from the Play Store: https://play.google.com/store/apps/details?id=sa.budgetly.app
+2. Then install SpenSight from the Play Store: https://play.google.com/store/apps/details?id=sa.budgetly.app
 3. Please keep it installed for at least 14 days, and send any feedback to sv7n.sa@gmail.com.
 Use the same Google account I invited (your Gmail address). Thanks!`;
 
@@ -232,7 +232,7 @@ function userDrawer(u) {
     $('#user-crm', body).innerHTML = '<button class="btn" id="add-user-contact" type="button">Add to CRM for notes and follow-ups</button>';
     $('#add-user-contact', body).onclick = async () => {
       try {
-        const c = await call(sb.from('crm_contacts').insert({ kind: 'user', name: u.display_name || '', email: u.email, user_id: u.id, stage: 'new', source: 'Budgetly sign-up' }).select().single());
+        const c = await call(sb.from('crm_contacts').insert({ kind: 'user', name: u.display_name || '', email: u.email, user_id: u.id, stage: 'new', source: 'SpenSight sign-up' }).select().single());
         cache.contacts = [c, ...(cache.contacts || [])];
         u.contact_id = c.id;
         u.contact_kind = c.kind;
@@ -434,7 +434,7 @@ function ticketDrawer(t) {
         <label>Priority<select name="priority">${options(['low', 'normal', 'high'], t.priority)}</select></label></div>
       <label>Status<select name="status">${options(['open', 'waiting', 'resolved'], t.status, { open: 'Open', waiting: 'Waiting on user', resolved: 'Resolved' })}</select></label>
       <label>Reply to the user<textarea name="reply" maxlength="4000">${esc(t.reply)}</textarea>
-        <span class="small muted" style="font-weight:400">${t.user_id ? 'Shown to them in the Budgetly app under Help &amp; feedback once you save. Don’t put internal notes here.' : 'Not linked to an app account, so send it with Email reply.'}</span></label>
+        <span class="small muted" style="font-weight:400">${t.user_id ? 'Shown to them in the SpenSight app under Help &amp; feedback once you save. Don’t put internal notes here.' : 'Not linked to an app account, so send it with Email reply.'}</span></label>
       <div class="row"><button class="btn" type="submit">${isNew ? 'Add request' : 'Save'}</button>
         ${!isNew && t.email ? `<a class="btn btn-light" id="mail-reply" href="#">Email reply</a>` : ''}
         ${!isNew ? '<button class="btn btn-light" type="button" id="ticket-delete">Delete</button>' : ''}</div>

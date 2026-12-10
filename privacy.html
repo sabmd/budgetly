@@ -11,7 +11,7 @@
   <header><div class="wrap"><img src="icon.png" alt=""><a href="./">SpenSight</a></div></header>
   <main class="wrap">
     <h1>Privacy policy</h1>
-    <p class="sub">Effective 27 October 2026 · Updated 7 December 2026 (picking a place on the map, satellite view)</p>
+    <p class="sub">Effective 27 October 2026 · Updated 10 December 2026 (converting other currencies in bank messages)</p>
 
     <p>This policy explains what the SpenSight app (formerly Budgetly; "SpenSight", "we") collects, why, where it is stored, and the choices you have. SpenSight is a personal budget, expense and income tracker for Android and iPhone.</p>
 
@@ -54,6 +54,7 @@
       <li>Messages are processed only on your phone. The text of your messages is never uploaded, shared or stored outside the phone.</li>
       <li>One-time codes, offers, declined payments and messages from personal phone numbers are ignored.</li>
       <li>If you are signed in, the resulting entries (amount, shop or sender name, date, category) are backed up like any other entry.</li>
+      <li>When a message is in another currency, such as dollars or euros, SpenSight converts the amount to your currency and keeps the original amount in the entry's note. To do this, your phone downloads the day's exchange rates from ExchangeRate-API about twice a day at most. That download contains no amounts, messages or anything about you; like any website, ExchangeRate-API can see your IP address. You can turn conversion off in Settings → Bank SMS.</li>
       <li>You can switch this off at any time in Settings → Bank SMS, and remove the permission in Android settings.</li>
     </ul>
     <p>On iPhone, SpenSight cannot read messages. If you set up a Shortcuts automation, it passes the text of a bank message, or an Apple Pay amount and shop name, to SpenSight on your phone, and SpenSight handles it the same way.</p>
@@ -78,6 +79,7 @@
       <li><strong>OpenFreeMap</strong> provides the map images (see section 4).</li>
       <li><strong>Photon by komoot</strong> searches for places and names the spot you pick on the map (see section 4).</li>
       <li><strong>Esri</strong> provides satellite images when you choose satellite view on the map (see section 4).</li>
+      <li><strong>ExchangeRate-API</strong> provides daily exchange rates for converting bank messages in other currencies (see section 3).</li>
       <li><strong>WhatsApp</strong> opens only when you tap “Send on WhatsApp”; you see the message before sending.</li>
     </ul>
     <p>We don’t sell or rent your data, don’t use it for advertising, and don’t share it with anyone else unless the law requires it.</p>
